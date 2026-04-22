@@ -528,6 +528,8 @@ function _buildBootloader {
     fi
     make -C extra/bootloader/tools/mccibootloader_image all
 
+    cp -f extra/bootloader/tools/mccibootloader_image/build/x86_64-linux-gnu/release/mccibootloader_image "$OUTPUT_BOOTLOADER"/x86_64-linux-gnu/release/
+
     _verbose "Building and signing bootloader"
     MCCIBOOTLOADER_IMAGE_FLAGS_ARG=
     if [[ $OPTVERBOSE -ne 0 ]]; then
@@ -540,7 +542,7 @@ function _buildBootloader {
 
     # copy bootloader images to output dir
     _verbose "Save bootloader"
-    cp -p "$OUTPUT_BOOTLOADER"/arm-none-eabi/release/"${BOOTLOADER_NAME}".* "$OUTPUT"
+    cp -p "$OUTPUT_BOOTLOADER"/stm32l0-arm-none-eabi/release/"${BOOTLOADER_NAME}".* "$OUTPUT"
 }
 
 # combine hex images to simplify download
